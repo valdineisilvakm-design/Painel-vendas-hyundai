@@ -75,7 +75,7 @@
               ORVEL HYUNDAI • PONTO 341002
             </span>
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-950/90 text-emerald-400 border border-emerald-700/60">
-              Parcial: 21/12/2026
+              Parcial: 23/12/2026
             </span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white flex items-center gap-2">
@@ -133,7 +133,7 @@
             type="button"
             onclick="restoreOfficialData()"
             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 border border-slate-700 transition-all cursor-pointer"
-            title="Restaurar dados oficiais da parcial de 21/12/2026"
+            title="Restaurar dados oficiais da parcial de 23/12/2026"
           >
             <span>↺</span>
             <span>Restaurar Parcial</span>
@@ -150,13 +150,13 @@
     <section aria-label="Indicadores Gerais" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-lg">
         <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Volume Total Vendido</p>
-        <p id="kpi-volume" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1.5">R$ 3.075.000</p>
+        <p id="kpi-volume" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1.5">R$ 3.175.000</p>
         <p class="text-xs text-slate-400 mt-1.5">1 pt a cada R$ 1.000,00</p>
       </div>
 
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-lg">
         <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Cotas Fechadas</p>
-        <p id="kpi-cotas" class="text-2xl sm:text-3xl font-extrabold text-blue-400 mt-1.5">32 cotas</p>
+        <p id="kpi-cotas" class="text-2xl sm:text-3xl font-extrabold text-blue-400 mt-1.5">33 cotas</p>
         <p class="text-xs text-slate-400 mt-1.5">+25 pts por cota fechada</p>
       </div>
 
@@ -168,7 +168,7 @@
 
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-lg">
         <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Pontuação da Equipe</p>
-        <p id="kpi-team-pts" class="text-2xl sm:text-3xl font-extrabold text-purple-400 mt-1.5">4.295 pts</p>
+        <p id="kpi-team-pts" class="text-2xl sm:text-3xl font-extrabold text-purple-400 mt-1.5">4.520 pts</p>
         <p id="kpi-track-goal" class="text-xs text-slate-400 mt-1.5">Meta pista: 1.800 pts</p>
       </div>
     </section>
@@ -184,7 +184,7 @@
         onclick="restoreOfficialData()"
         class="self-start sm:self-auto px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition-all cursor-pointer"
       >
-        ↺ Restaurar Parcial Oficial (21/12)
+        ↺ Restaurar Parcial Oficial (23/12)
       </button>
     </div>
 
@@ -376,10 +376,10 @@
 
   <script>
     // =========================================================================
-    // 1. DADOS OFICIAIS EXATOS DA PARCIAL 21/12/2026
+    // 1. DADOS OFICIAIS EXATOS DA PARCIAL 23/12/2026
     // =========================================================================
     var BASE_TRACK_GOAL_PTS = 1800;
-    var PARCIAL_DATE = '21/12/2026';
+    var PARCIAL_DATE = '23/12/2026';
 
     var OFFICIAL_DATA = [
       {
@@ -404,7 +404,7 @@
         volumeMil: 890,
         missao: true,
         syonet: false,
-        safra24: false,
+        safra24: true,
         safraSet: true,
         safraMai: true
       },
@@ -417,7 +417,7 @@
         volumeMil: 580,
         missao: true,
         syonet: false,
-        safra24: false,
+        safra24: true,
         safraSet: true,
         safraMai: true
       },
@@ -430,7 +430,7 @@
         volumeMil: 280,
         missao: true,
         syonet: false,
-        safra24: false,
+        safra24: true,
         safraSet: true,
         safraMai: true
       },
@@ -443,7 +443,7 @@
         volumeMil: 100,
         missao: true,
         syonet: false,
-        safra24: false,
+        safra24: true,
         safraSet: true,
         safraMai: true
       },
@@ -452,11 +452,11 @@
         number: '#06',
         name: 'Henrique',
         hex: '#0891b2',
-        cotas: 1,
-        volumeMil: 50,
+        cotas: 2,
+        volumeMil: 150,
         missao: true,
         syonet: false,
-        safra24: false,
+        safra24: true,
         safraSet: true,
         safraMai: true
       }
