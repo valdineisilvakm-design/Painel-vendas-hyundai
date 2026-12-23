@@ -163,12 +163,12 @@
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-lg">
         <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Líder da Folga</p>
         <p id="kpi-leader" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1.5 truncate">1º Hilquias</p>
-        <p id="kpi-leader-pts" class="text-xs text-slate-400 mt-1.5">1.545 pts acumulados</p>
+        <p id="kpi-leader-pts" class="text-xs text-slate-400 mt-1.5">1.595 pts acumulados</p>
       </div>
 
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-lg">
         <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Pontuação da Equipe</p>
-        <p id="kpi-team-pts" class="text-2xl sm:text-3xl font-extrabold text-purple-400 mt-1.5">4.520 pts</p>
+        <p id="kpi-team-pts" class="text-2xl sm:text-3xl font-extrabold text-purple-400 mt-1.5">4.860 pts</p>
         <p id="kpi-track-goal" class="text-xs text-slate-400 mt-1.5">Meta pista: 1.800 pts</p>
       </div>
     </section>
@@ -240,7 +240,7 @@
         <p>
           • <span class="text-slate-200 font-semibold">Volume Vendido:</span> 1 pt a cada R$ 1.000,00 &nbsp;|&nbsp;
           • <span class="text-slate-200 font-semibold">Cotas Fechadas:</span> +25 pts por cota &nbsp;|&nbsp;
-          • <span class="text-slate-200 font-semibold">Checklist Tudo Verde:</span> Missão da Meta (+30 pts), Syonet 100% Verde (+50 pts), Planilha Safra 2024 (+20 pts), Planilha Safra Set–Dez/26 (+20 pts), Planilha Safra Mai–Ago/26 (+20 pts).
+          • <span class="text-slate-200 font-semibold">Checklist Tudo Verde:</span> Missão da Meta 01 (+30 pts), Missão da Meta 02 (+30 pts), Syonet 100% Verde (+50 pts), Planilha Safra 2024 (+20 pts), Planilha Safra Set–Dez/26 (+20 pts), Planilha Safra Mai–Ago/26 (+20 pts).
         </p>
       </div>
       <div class="px-3 py-2 rounded-xl bg-emerald-950/40 border border-emerald-800/50 text-emerald-300 font-medium shrink-0">
@@ -300,12 +300,20 @@
         </div>
 
         <div class="space-y-2 pt-1">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Checklist "Tudo Verde" (5 Itens)</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Checklist "Tudo Verde" (6 Itens)</p>
 
           <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 cursor-pointer hover:border-slate-700">
             <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
-              <input type="checkbox" id="sim-missao" onchange="updateSimPreview()" class="w-4 h-4 rounded accent-emerald-500" />
-              <span>Missão da Meta</span>
+              <input type="checkbox" id="sim-missao1" onchange="updateSimPreview()" class="w-4 h-4 rounded accent-emerald-500" />
+              <span>Missão da Meta 01</span>
+            </span>
+            <span class="text-xs font-bold text-emerald-400">+30 pts</span>
+          </label>
+
+          <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 cursor-pointer hover:border-slate-700">
+            <span class="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+              <input type="checkbox" id="sim-missao2" onchange="updateSimPreview()" class="w-4 h-4 rounded accent-emerald-500" />
+              <span>Missão da Meta 02</span>
             </span>
             <span class="text-xs font-bold text-emerald-400">+30 pts</span>
           </label>
@@ -389,8 +397,9 @@
         hex: '#2563eb',
         cotas: 12,
         volumeMil: 1175,
-        missao: true,
-        syonet: false,
+        missao1: true,
+        missao2: false,
+        syonet: true,
         safra24: false,
         safraSet: true,
         safraMai: true
@@ -402,8 +411,9 @@
         hex: '#059669',
         cotas: 9,
         volumeMil: 890,
-        missao: true,
-        syonet: false,
+        missao1: true,
+        missao2: true,
+        syonet: true,
         safra24: true,
         safraSet: true,
         safraMai: true
@@ -415,8 +425,9 @@
         hex: '#f59e0b',
         cotas: 6,
         volumeMil: 580,
-        missao: true,
-        syonet: false,
+        missao1: true,
+        missao2: true,
+        syonet: true,
         safra24: true,
         safraSet: true,
         safraMai: true
@@ -428,8 +439,9 @@
         hex: '#9333ea',
         cotas: 3,
         volumeMil: 280,
-        missao: true,
-        syonet: false,
+        missao1: true,
+        missao2: true,
+        syonet: true,
         safra24: true,
         safraSet: true,
         safraMai: true
@@ -441,7 +453,8 @@
         hex: '#e11d48',
         cotas: 1,
         volumeMil: 100,
-        missao: true,
+        missao1: true,
+        missao2: false,
         syonet: false,
         safra24: true,
         safraSet: true,
@@ -454,8 +467,9 @@
         hex: '#0891b2',
         cotas: 2,
         volumeMil: 150,
-        missao: true,
-        syonet: false,
+        missao1: true,
+        missao2: false,
+        syonet: true,
         safra24: true,
         safraSet: true,
         safraMai: true
@@ -472,14 +486,15 @@
     function calculatePoints(c) {
       var volumePts = Number(c.volumeMil) || 0;
       var cotasPts = (Number(c.cotas) || 0) * 25;
-      var missaoPts = c.missao ? 30 : 0;
+      var missao1Pts = c.missao1 ? 30 : 0;
+      var missao2Pts = c.missao2 ? 30 : 0;
       var syonetPts = c.syonet ? 50 : 0;
       var safra24Pts = c.safra24 ? 20 : 0;
       var safraSetPts = c.safraSet ? 20 : 0;
       var safraMaiPts = c.safraMai ? 20 : 0;
 
-      var total = volumePts + cotasPts + missaoPts + syonetPts + safra24Pts + safraSetPts + safraMaiPts;
-      var isTudoVerde = Boolean(c.missao && c.syonet && c.safra24 && c.safraSet && c.safraMai);
+      var total = volumePts + cotasPts + missao1Pts + missao2Pts + syonetPts + safra24Pts + safraSetPts + safraMaiPts;
+      var isTudoVerde = Boolean(c.missao1 && c.missao2 && c.syonet && c.safra24 && c.safraSet && c.safraMai);
 
       return {
         volumePts: volumePts,
@@ -553,7 +568,8 @@
           hex: c.hex,
           cotas: c.cotas,
           volumeMil: c.volumeMil,
-          missao: c.missao,
+          missao1: c.missao1,
+          missao2: c.missao2,
           syonet: c.syonet,
           safra24: c.safra24,
           safraSet: c.safraSet,
@@ -665,7 +681,8 @@
                 '</div>' +
               '</div>' +
               '<div class="mt-3.5 space-y-2">' +
-                renderChecklistRow('Missão da Meta', card.missao, 30) +
+                renderChecklistRow('Missão da Meta 01', card.missao1, 30) +
+                renderChecklistRow('Missão da Meta 02', card.missao2, 30) +
                 renderChecklistRow('Syonet 100% Verde', card.syonet, 50) +
                 renderChecklistRow('Planilha Safra 2024', card.safra24, 20) +
                 renderChecklistRow('Planilha Safra Set–Dez/26', card.safraSet, 20) +
@@ -729,7 +746,8 @@
       document.getElementById('sim-modal-title').textContent = person.number + ' ' + person.name;
       document.getElementById('sim-cotas').value = person.cotas;
       document.getElementById('sim-volume').value = person.volumeMil;
-      document.getElementById('sim-missao').checked = person.missao;
+      document.getElementById('sim-missao1').checked = person.missao1;
+      document.getElementById('sim-missao2').checked = person.missao2;
       document.getElementById('sim-syonet').checked = person.syonet;
       document.getElementById('sim-safra24').checked = person.safra24;
       document.getElementById('sim-safraset').checked = person.safraSet;
@@ -752,7 +770,8 @@
       var temp = {
         cotas: Math.max(0, parseInt(document.getElementById('sim-cotas').value || '0', 10)),
         volumeMil: Math.max(0, parseInt(document.getElementById('sim-volume').value || '0', 10)),
-        missao: document.getElementById('sim-missao').checked,
+        missao1: document.getElementById('sim-missao1').checked,
+        missao2: document.getElementById('sim-missao2').checked,
         syonet: document.getElementById('sim-syonet').checked,
         safra24: document.getElementById('sim-safra24').checked,
         safraSet: document.getElementById('sim-safraset').checked,
@@ -768,7 +787,8 @@
         if (currentData[i].id === activeSimId) {
           currentData[i].cotas = Math.max(0, parseInt(document.getElementById('sim-cotas').value || '0', 10));
           currentData[i].volumeMil = Math.max(0, parseInt(document.getElementById('sim-volume').value || '0', 10));
-          currentData[i].missao = document.getElementById('sim-missao').checked;
+          currentData[i].missao1 = document.getElementById('sim-missao1').checked;
+          currentData[i].missao2 = document.getElementById('sim-missao2').checked;
           currentData[i].syonet = document.getElementById('sim-syonet').checked;
           currentData[i].safra24 = document.getElementById('sim-safra24').checked;
           currentData[i].safraSet = document.getElementById('sim-safraset').checked;
